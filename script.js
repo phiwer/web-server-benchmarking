@@ -2,12 +2,15 @@ import http from 'k6/http';
 import { sleep, check } from 'k6';
 
 export const options = {
-  vus: 10,
-  duration: '30s',
   stages: [
-    { duration: '30s', target: 20 },
-    { duration: '1m30s', target: 10 },
-    { duration: '20s', target: 0 },
+    { duration: '5s', target: 20 },
+    { duration: '5s', target: 10000 },
+    { duration: '5s', target: 10000 },
+    { duration: '5s', target: 15000 },
+    { duration: '5s', target: 15000 },
+    { duration: '5s', target: 20000 },
+    { duration: '5s', target: 20000 },
+    { duration: '5s', target: 0 },
   ],
 };
 

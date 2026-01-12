@@ -1,13 +1,12 @@
 package com.example.natsnio;
 
-import io.nats.client.Connection;
-import io.nats.client.ConnectionListener;
-import io.nats.client.Nats;
-import io.nats.client.Options;
+import io.nats.client.*;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.Objects;
 
 @Service
 public class NatsClient {
@@ -33,6 +32,15 @@ public class NatsClient {
 
     public void publish(final String subject, final String message) {
         conn.publish(subject, message.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public String request(final String subject, final String message) throws InterruptedException {
+        Message msg = conn.request(subject, message.getBytes(), Duration.ofSeconds(20));
+        if (Objects.nonNull(msg)) {
+            return new String(msg.getData());
+        }
+
+        return null;
     }
 
     private ConnectionListener connectionListener = new ConnectionListener() {
